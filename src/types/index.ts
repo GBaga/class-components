@@ -8,6 +8,13 @@ export interface SWCharacter {
   birth_year: string;
   gender: string;
   url: string;
+  homeworld: string;
+  films: string[];
+  species: string[];
+  vehicles: string[];
+  starships: string[];
+  created: string;
+  edited: string;
 }
 
 export interface SWApiResponse {
