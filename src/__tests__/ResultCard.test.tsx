@@ -12,6 +12,13 @@ const mockCharacter: SWCharacter = {
   birth_year: '19BBY',
   gender: 'male',
   url: 'https://swapi.dev/api/people/1/',
+  homeworld: 'url',
+  films: [],
+  species: [],
+  vehicles: [],
+  starships: [],
+  created: '',
+  edited: ''
 };
 
 describe('ResultCard', () => {

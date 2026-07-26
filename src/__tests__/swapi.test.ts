@@ -1,5 +1,5 @@
-import { fetchCharacters } from '../api/swapi';
-import type { SWApiResponse } from '../types';
+import { fetchCharacters, fetchCharacterById } from '../api/swapi';
+import type { SWApiResponse, SWCharacter } from '../types';
 
 const mockResponse: SWApiResponse = {
   count: 1,
@@ -16,9 +16,18 @@ const mockResponse: SWApiResponse = {
       birth_year: '19BBY',
       gender: 'male',
       url: 'https://swapi.dev/api/people/1/',
+      homeworld: 'url',
+      films: [],
+      species: [],
+      vehicles: [],
+      starships: [],
+      created: '',
+      edited: ''
     },
   ],
 };
+
+const mockCharacter: SWCharacter = mockResponse.results[0];
 
 describe('fetchCharacters', () => {
   afterEach(() => {
@@ -33,7 +42,7 @@ describe('fetchCharacters', () => {
 
     await fetchCharacters('');
 
-    expect(globalThis.fetch).toHaveBeenCalledWith('https://swapi.dev/api/people/');
+    expect(globalThis.fetch).toHaveBeenCalledWith('https://swapi.dev/api/people/?page=1');
   });
 
   it('calls the correct URL with a search term', async () => {
@@ -45,7 +54,7 @@ describe('fetchCharacters', () => {
     await fetchCharacters('Luke');
 
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      'https://swapi.dev/api/people/?search=Luke'
+      'https://swapi.dev/api/people/?search=Luke&page=1'
     );
   });
 
@@ -58,7 +67,7 @@ describe('fetchCharacters', () => {
     await fetchCharacters('Obi-Wan Kenobi');
 
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      'https://swapi.dev/api/people/?search=Obi-Wan%20Kenobi'
+      'https://swapi.dev/api/people/?search=Obi-Wan%20Kenobi&page=1'
     );
   });
 
@@ -103,5 +112,22 @@ describe('fetchCharacters', () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('Network error'));
 
     await expect(fetchCharacters('')).rejects.toThrow('Network error');
+  });
+});
+
+describe('fetchCharacterById', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('calls the correct URL with the provided ID', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve(mockCharacter),
+    } as Response);
+
+    await fetchCharacterById(1);
+
+    expect(globalThis.fetch).toHaveBeenCalledWith('https://swapi.dev/api/people/1/');
   });
 });

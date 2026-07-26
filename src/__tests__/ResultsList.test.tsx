@@ -13,17 +13,31 @@ const mockCharacters: SWCharacter[] = [
     birth_year: '19BBY',
     gender: 'male',
     url: 'https://swapi.dev/api/people/1/',
+    homeworld: 'url',
+    films: [],
+    species: [],
+    vehicles: [],
+    starships: [],
+    created: '',
+    edited: ''
   },
   {
-    name: 'Darth Vader',
-    height: '202',
-    mass: '136',
-    hair_color: 'none',
-    skin_color: 'white',
+    name: 'C-3PO',
+    height: '167',
+    mass: '75',
+    hair_color: 'n/a',
+    skin_color: 'gold',
     eye_color: 'yellow',
-    birth_year: '41.9BBY',
-    gender: 'male',
-    url: 'https://swapi.dev/api/people/4/',
+    birth_year: '112BBY',
+    gender: 'n/a',
+    url: 'https://swapi.dev/api/people/2/',
+    homeworld: 'url',
+    films: [],
+    species: [],
+    vehicles: [],
+    starships: [],
+    created: '',
+    edited: ''
   },
 ];
 
@@ -31,7 +45,7 @@ describe('ResultsList', () => {
   it('renders the correct number of result cards', () => {
     render(<ResultsList results={mockCharacters} />);
     expect(screen.getByText('Luke Skywalker')).toBeInTheDocument();
-    expect(screen.getByText('Darth Vader')).toBeInTheDocument();
+    expect(screen.getByText('C-3PO')).toBeInTheDocument();
   });
 
   it('displays "no results" message when results array is empty', () => {
