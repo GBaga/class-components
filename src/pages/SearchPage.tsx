@@ -1,0 +1,133 @@
+import React, { useEffect, useState } from 'react';
+import { useSearchParams, Outlet, useNavigate } from 'react-router-dom';
+import Header from '../components/Header';
+import ResultsList from '../components/ResultsList';
+import Loader from '../components/Loader';
+import ErrorMessage from '../components/ErrorMessage';
+import Pagination from '../components/Pagination';
+import { useLocalStorage } from '../hooks/useLocalStorage';
+import { useCharacters } from '../hooks/useCharacters';
+
+const SearchPage: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  
+  // Use localStorage for search term
+  const [searchTerm, setSearchTerm] = useLocalStorage<string>('swapi_search_term', '');
+  
+  // Parse page from URL, default to 1
+  const pageParam = searchParams.get('page');
+  const page = pageParam ? parseInt(pageParam, 10) : 1;
+  const detailId = searchParams.get('details');
+  
+  const [shouldCrash, setShouldCrash] = useState(false);
+  const { results, totalCount, isLoading, apiError } = useCharacters(searchTerm, page);
+
+  const totalPages = Math.ceil(totalCount / 10);
+
+  // Ensure 'page' is always in URL
+  useEffect(() => {
+    if (!pageParam) {
+      const newParams = new URLSearchParams(searchParams);
+      newParams.set('page', '1');
+      setSearchParams(newParams, { replace: true });
+    }
+  }, [pageParam, searchParams, setSearchParams]);
+
+  const handleSearch = (newSearchTerm: string) => {
+    const trimmedTerm = newSearchTerm.trim();
+    if (trimmedTerm !== searchTerm) {
+      setSearchTerm(trimmedTerm);
+      
+      // Reset to page 1 on new search
+      const newParams = new URLSearchParams(searchParams);
+      newParams.set('page', '1');
+      setSearchParams(newParams);
+    }
+  };
+
+  const handlePageChange = (newPage: number) => {
+    const newParams = new URLSearchParams(searchParams);
+    newParams.set('page', newPage.toString());
+    setSearchParams(newParams);
+  };
+
+  const handleCardClick = (id: string) => {
+    const newParams = new URLSearchParams(searchParams);
+    newParams.set('details', id);
+    setSearchParams(newParams);
+  };
+
+  const handleMainPanelClick = (e: React.MouseEvent) => {
+    // If clicking directly on the main panel (not on a card), close details
+    if ((e.target as HTMLElement).classList.contains('main-content-area')) {
+      if (detailId) {
+        const newParams = new URLSearchParams(searchParams);
+        newParams.delete('details');
+        setSearchParams(newParams);
+      }
+    }
+  };
+
+  const simulateCrash = () => {
+    setShouldCrash(true);
+  };
+
+  if (shouldCrash) {
+    throw new Error("Simulated application crash!");
+  }
+
+  return (
+    <div className="search-page">
+      <nav className="top-nav">
+        <button onClick={() => navigate('/about')} className="nav-link">About</button>
+      </nav>
+      
+      <Header 
+        initialSearchTerm={searchTerm} 
+        onSearch={handleSearch} 
+      />
+      
+      <div className={`split-layout ${detailId ? 'has-detail' : ''}`}>
+        <main className="main-content-area" onClick={handleMainPanelClick}>
+          {isLoading && <Loader />}
+          
+          {!isLoading && apiError && (
+            <ErrorMessage message={apiError} />
+          )}
+          
+          {!isLoading && !apiError && (
+            <>
+              <ResultsList 
+                results={results} 
+                onCardClick={handleCardClick}
+                activeCharacterId={detailId}
+              />
+              
+              {results.length > 0 && (
+                <Pagination 
+                  currentPage={page} 
+                  totalPages={totalPages} 
+                  onPageChange={handlePageChange} 
+                />
+              )}
+            </>
+          )}
+        </main>
+        
+        {/* Render CharacterDetail if route matched via details param */}
+        <div className="detail-container">
+          <Outlet />
+        </div>
+      </div>
+      
+      <div className="dev-controls">
+        <button className="btn btn-danger" onClick={simulateCrash}>
+          Throw Error
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default SearchPage;

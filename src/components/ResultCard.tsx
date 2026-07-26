@@ -2,11 +2,20 @@ import type { SWCharacter } from '../types';
 
 interface ResultCardProps {
   character: SWCharacter;
+  onClick?: (id: string) => void;
+  isActive?: boolean;
 }
 
-const ResultCard: React.FC<ResultCardProps> = ({ character }) => {
+const ResultCard: React.FC<ResultCardProps> = ({ character, onClick, isActive = false }) => {
+  // Extract ID from url (e.g., "https://swapi.dev/api/people/1/" -> "1")
+  const idMatch = character.url.match(/\/(\d+)\/$/);
+  const id = idMatch ? idMatch[1] : '';
+
   return (
-    <div className="result-card">
+    <div 
+      className={`result-card ${isActive ? 'active' : ''} ${onClick ? 'clickable' : ''}`}
+      onClick={() => onClick && id && onClick(id)}
+    >
       <h3>{character.name}</h3>
       <div className="result-card-details">
         <div className="detail-row">
