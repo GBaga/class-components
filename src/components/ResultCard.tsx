@@ -1,4 +1,5 @@
 import type { SWCharacter } from '../types';
+import { useSelectedItemsStore } from '../store/selectedItemsStore';
 
 interface ResultCardProps {
   character: SWCharacter;
@@ -7,16 +8,30 @@ interface ResultCardProps {
 }
 
 const ResultCard: React.FC<ResultCardProps> = ({ character, onClick, isActive = false }) => {
+  const { toggleItem, isSelected } = useSelectedItemsStore();
+  const selected = isSelected(character.url);
+
   // Extract ID from url (e.g., "https://swapi.dev/api/people/1/" -> "1")
   const idMatch = character.url.match(/\/(\d+)\/$/);
   const id = idMatch ? idMatch[1] : '';
 
   return (
     <div 
-      className={`result-card ${isActive ? 'active' : ''} ${onClick ? 'clickable' : ''}`}
+      className={`result-card ${isActive ? 'active' : ''} ${selected ? 'selected' : ''} ${onClick ? 'clickable' : ''}`}
       onClick={() => onClick && id && onClick(id)}
+      data-testid="result-card"
     >
-      <h3>{character.name}</h3>
+      <div className="card-header-row">
+        <h3>{character.name}</h3>
+        <input 
+          type="checkbox" 
+          className="card-checkbox"
+          checked={selected}
+          onChange={() => toggleItem(character)}
+          onClick={(e) => e.stopPropagation()}
+          aria-label={`Select ${character.name}`}
+        />
+      </div>
       <div className="result-card-details">
         <div className="detail-row">
           <span className="detail-label">Birth Year:</span>
