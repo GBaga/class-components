@@ -5,6 +5,7 @@ import ResultsList from '../components/ResultsList';
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
 import Pagination from '../components/Pagination';
+import Flyout from '../components/Flyout';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useCharacters } from '../hooks/useCharacters';
 import { useTheme } from '../context/ThemeContext';
@@ -131,6 +132,8 @@ const SearchPage: React.FC = () => {
           Throw Error
         </button>
       </div>
+
+      <Flyout />
     </div>
   );
 };
