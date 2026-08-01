@@ -7,6 +7,7 @@ import ErrorMessage from '../components/ErrorMessage';
 import Pagination from '../components/Pagination';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useCharacters } from '../hooks/useCharacters';
+import { useTheme } from '../context/ThemeContext';
 
 const SearchPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -22,6 +23,7 @@ const SearchPage: React.FC = () => {
   
   const [shouldCrash, setShouldCrash] = useState(false);
   const { results, totalCount, isLoading, apiError } = useCharacters(searchTerm, page);
+  const { theme, toggleTheme } = useTheme();
 
   const totalPages = Math.ceil(totalCount / 10);
 
@@ -81,6 +83,9 @@ const SearchPage: React.FC = () => {
     <div className="search-page">
       <nav className="top-nav">
         <button onClick={() => navigate('/about')} className="nav-link">About</button>
+        <button onClick={toggleTheme} className="theme-toggle-btn" aria-label="Toggle theme">
+          {theme === 'dark' ? '☀️' : '🌙'}
+        </button>
       </nav>
       
       <Header 
