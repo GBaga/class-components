@@ -2,6 +2,7 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import SearchPage from '../../pages/SearchPage';
+import { ThemeProvider } from '../../context/ThemeContext';
 import { fetchCharacters } from '../../api/swapi';
 
 vi.mock('../../api/swapi', () => ({
@@ -38,9 +39,11 @@ const mockResponse = {
 const renderWithRouter = (initialUrl = '/?page=1') => {
   return render(
     <MemoryRouter initialEntries={[initialUrl]}>
-      <Routes>
-        <Route path="/" element={<SearchPage />} />
-      </Routes>
+      <ThemeProvider>
+        <Routes>
+          <Route path="/" element={<SearchPage />} />
+        </Routes>
+      </ThemeProvider>
     </MemoryRouter>
   );
 };
@@ -70,10 +73,12 @@ describe('SearchPage', () => {
     
     render(
       <MemoryRouter initialEntries={['/?page=1']}>
-        <Routes>
-          <Route path="/" element={<SearchPage />} />
-          <Route path="/about" element={<div>About Page Content</div>} />
-        </Routes>
+        <ThemeProvider>
+          <Routes>
+            <Route path="/" element={<SearchPage />} />
+            <Route path="/about" element={<div>About Page Content</div>} />
+          </Routes>
+        </ThemeProvider>
       </MemoryRouter>
     );
     

@@ -1,12 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import AboutPage from '../../pages/AboutPage';
+import { ThemeProvider } from '../../context/ThemeContext';
 
 describe('AboutPage', () => {
   it('renders author info and course link', () => {
     render(
       <MemoryRouter>
-        <AboutPage />
+        <ThemeProvider>
+          <AboutPage />
+        </ThemeProvider>
       </MemoryRouter>
     );
     
