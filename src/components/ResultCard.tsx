@@ -9,21 +9,12 @@ const ResultCard: React.FC<ResultCardProps> = ({ character }) => {
     <div className="result-card">
       <h3>{character.name}</h3>
       <div className="result-card-details">
-        <div className="detail-row">
-          <span className="detail-label">Birth Year:</span>
-          <span className="detail-value">{character.birth_year}</span>
-        </div>
-        <div className="detail-row">
-          <span className="detail-label">Gender:</span>
-          <span className="detail-value">{character.gender}</span>
-        </div>
-        <div className="detail-row">
-          <span className="detail-label">Height:</span>
-          <span className="detail-value">{character.height} cm</span>
-        </div>
-        <div className="detail-row">
-          <span className="detail-label">Mass:</span>
-          <span className="detail-value">{character.mass} kg</span>
+        <div className="detail-row description-row">
+          <span className="detail-label">Description: </span>
+          <span className="detail-value">
+            A {character.gender} character born in {character.birth_year}, 
+            with a height of {character.height} cm and mass of {character.mass} kg.
+          </span>
         </div>
       </div>
     </div>
