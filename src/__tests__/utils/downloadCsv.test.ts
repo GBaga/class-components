@@ -9,8 +9,8 @@ describe('downloadCsv', () => {
   beforeEach(() => {
     createObjectURLMock = vi.fn().mockReturnValue('blob:mock-url');
     revokeObjectURLMock = vi.fn();
-    globalThis.URL.createObjectURL = createObjectURLMock;
-    globalThis.URL.revokeObjectURL = revokeObjectURLMock;
+    globalThis.URL.createObjectURL = createObjectURLMock as unknown as typeof globalThis.URL.createObjectURL;
+    globalThis.URL.revokeObjectURL = revokeObjectURLMock as unknown as typeof globalThis.URL.revokeObjectURL;
 
     clickMock = vi.fn();
     
