@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import ResultCard from '../components/ResultCard';
 import type { SWCharacter } from '../types';
 import { useSelectedItemsStore } from '../store/selectedItemsStore';

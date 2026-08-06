@@ -1,4 +1,17 @@
 import '@testing-library/jest-dom';
+import { QueryClient } from '@tanstack/react-query';
+
+export function createTestQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false,
+        gcTime: Infinity,
+        staleTime: Infinity,
+      },
+    },
+  });
+}
 
 class LocalStorageMock {
   private store: Record<string, string> = {};

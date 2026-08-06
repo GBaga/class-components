@@ -2,11 +2,9 @@ import { downloadCsv } from '../../utils/downloadCsv';
 import type { SWCharacter } from '../../types';
 
 describe('downloadCsv', () => {
-  let createObjectURLMock: any;
-  let revokeObjectURLMock: any;
-  let appendChildMock: any;
-  let removeChildMock: any;
-  let clickMock: any;
+  let createObjectURLMock: ReturnType<typeof vi.fn>;
+  let revokeObjectURLMock: ReturnType<typeof vi.fn>;
+  let clickMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     createObjectURLMock = vi.fn().mockReturnValue('blob:mock-url');
