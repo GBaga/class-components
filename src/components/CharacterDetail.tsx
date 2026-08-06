@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { fetchCharacterById } from '../api/swapi';
-import type { SWCharacter } from '../types';
+import { useCharacterDetail } from '../hooks/useCharacterDetail';
 import Loader from './Loader';
 import ErrorMessage from './ErrorMessage';
 
@@ -9,38 +8,7 @@ const CharacterDetail: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const detailId = searchParams.get('details');
   
-  const [character, setCharacter] = useState<SWCharacter | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!detailId) return;
-
-    let isMounted = true;
-    setIsLoading(true);
-    setError(null);
-
-    const loadDetail = async () => {
-      try {
-        const data = await fetchCharacterById(detailId);
-        if (isMounted) {
-          setCharacter(data);
-          setIsLoading(false);
-        }
-      } catch (err) {
-        if (isMounted) {
-          setError(err instanceof Error ? err.message : 'Error loading details');
-          setIsLoading(false);
-        }
-      }
-    };
-
-    loadDetail();
-
-    return () => {
-      isMounted = false;
-    };
-  }, [detailId]);
+  const { character, isLoading, error } = useCharacterDetail(detailId);
 
   const handleClose = () => {
     const newParams = new URLSearchParams(searchParams);

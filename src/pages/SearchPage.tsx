@@ -9,10 +9,13 @@ import Flyout from '../components/Flyout';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useCharacters } from '../hooks/useCharacters';
 import { useTheme } from '../context/ThemeContext';
+import { useQueryClient } from '@tanstack/react-query';
+import { characterKeys } from '../api/queryKeys';
 
 const SearchPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   
   // Use localStorage for search term
   const [searchTerm, setSearchTerm] = useLocalStorage<string>('swapi_search_term', '');
@@ -63,7 +66,7 @@ const SearchPage: React.FC = () => {
 
   const handleMainPanelClick = (e: React.MouseEvent) => {
     // If clicking directly on the main panel (not on a card), close details
-    if ((e.target as HTMLElement).classList.contains('main-content-area')) {
+    if (e.target === e.currentTarget) {
       if (detailId) {
         const newParams = new URLSearchParams(searchParams);
         newParams.delete('details');
@@ -76,6 +79,10 @@ const SearchPage: React.FC = () => {
     setShouldCrash(true);
   };
 
+  const handleRefresh = () => {
+    queryClient.invalidateQueries({ queryKey: characterKeys.all });
+  };
+
   if (shouldCrash) {
     throw new Error("Simulated application crash!");
   }
@@ -83,6 +90,9 @@ const SearchPage: React.FC = () => {
   return (
     <div className="search-page">
       <nav className="top-nav">
+        <button onClick={handleRefresh} className="refresh-btn" aria-label="Refresh data">
+          🔄 Refresh
+        </button>
         <button onClick={() => navigate('/about')} className="nav-link">About</button>
         <button onClick={toggleTheme} className="theme-toggle-btn" aria-label="Toggle theme">
           {theme === 'dark' ? '☀️' : '🌙'}

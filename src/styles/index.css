@@ -320,6 +320,27 @@ body {
   border-color: var(--accent);
 }
 
+/* Refresh Button */
+.refresh-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.refresh-btn:hover {
+  background: var(--hover-bg);
+  transform: scale(1.05);
+}
+
+.refresh-btn:active {
+  transform: scale(0.97);
+}
+
 /* Theme Toggle Button */
 .theme-toggle-btn {
   background: var(--bg-secondary);
