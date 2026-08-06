@@ -1,15 +1,19 @@
 
 
+import { Component } from 'react';
+
 interface ErrorMessageProps {
   message: string;
 }
 
-const ErrorMessage: React.FC<ErrorMessageProps> = ({ message }) => {
-  return (
-    <div className="error-message">
-      <p>{message}</p>
-    </div>
-  );
-};
+class ErrorMessage extends Component<ErrorMessageProps> {
+  render() {
+    return (
+      <div className="error-message">
+        <p>{this.props.message}</p>
+      </div>
+    );
+  }
+}
 
 export default ErrorMessage;
