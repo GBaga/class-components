@@ -1,5 +1,5 @@
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import CharacterDetail from '../../components/CharacterDetail';
 import { fetchCharacterById } from '../../api/swapi';
 import type { SWCharacter } from '../../types';
@@ -29,13 +29,16 @@ const mockCharacter: SWCharacter = {
   edited: ''
 };
 
+import { createWrapper } from '../test-utils';
+
 const renderWithRouter = (initialUrl = '/?details=1') => {
+  const Wrapper = createWrapper(initialUrl);
   return render(
-    <MemoryRouter initialEntries={[initialUrl]}>
+    <Wrapper>
       <Routes>
         <Route path="/" element={<CharacterDetail />} />
       </Routes>
-    </MemoryRouter>
+    </Wrapper>
   );
 };
 

@@ -1,8 +1,7 @@
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import SearchPage from '../../pages/SearchPage';
-import { ThemeProvider } from '../../context/ThemeContext';
 import { fetchCharacters } from '../../api/swapi';
 
 vi.mock('../../api/swapi', () => ({
@@ -36,15 +35,16 @@ const mockResponse = {
   })),
 };
 
+import { createWrapper } from '../test-utils';
+
 const renderWithRouter = (initialUrl = '/?page=1') => {
+  const Wrapper = createWrapper(initialUrl);
   return render(
-    <MemoryRouter initialEntries={[initialUrl]}>
-      <ThemeProvider>
-        <Routes>
-          <Route path="/" element={<SearchPage />} />
-        </Routes>
-      </ThemeProvider>
-    </MemoryRouter>
+    <Wrapper>
+      <Routes>
+        <Route path="/" element={<SearchPage />} />
+      </Routes>
+    </Wrapper>
   );
 };
 
@@ -71,15 +71,14 @@ describe('SearchPage', () => {
   it('navigates to about page when About is clicked', async () => {
     mockFetchCharacters.mockResolvedValueOnce(mockResponse);
     
+    const Wrapper = createWrapper('/?page=1');
     render(
-      <MemoryRouter initialEntries={['/?page=1']}>
-        <ThemeProvider>
-          <Routes>
-            <Route path="/" element={<SearchPage />} />
-            <Route path="/about" element={<div>About Page Content</div>} />
-          </Routes>
-        </ThemeProvider>
-      </MemoryRouter>
+      <Wrapper>
+        <Routes>
+          <Route path="/" element={<SearchPage />} />
+          <Route path="/about" element={<div>About Page Content</div>} />
+        </Routes>
+      </Wrapper>
     );
     
     const aboutLink = screen.getByText('About');
@@ -138,6 +137,26 @@ describe('SearchPage', () => {
     // but we can check if active class is applied
     await waitFor(() => {
       expect(card).toHaveClass('active');
+    });
+  });
+
+  it('triggers a refetch when the refresh button is clicked', async () => {
+    mockFetchCharacters.mockResolvedValue(mockResponse);
+    
+    renderWithRouter();
+    
+    await waitFor(() => {
+      expect(screen.getByText('Character 1')).toBeInTheDocument();
+    });
+    
+    expect(mockFetchCharacters).toHaveBeenCalledTimes(1);
+    
+    const refreshBtn = screen.getByText('🔄 Refresh');
+    fireEvent.click(refreshBtn);
+    
+    // Since invalidateQueries causes a refetch, fetchCharacters should be called again
+    await waitFor(() => {
+      expect(mockFetchCharacters).toHaveBeenCalledTimes(2);
     });
   });
 });
