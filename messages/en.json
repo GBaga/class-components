@@ -1,0 +1,65 @@
+{
+  "Nav": {
+    "title": "Star Wars Explorer",
+    "home": "Home",
+    "about": "About",
+    "refresh": "🔄 Refresh",
+    "backToSearch": "← Back to Search"
+  },
+  "Header": {
+    "title": "Star Wars Explorer",
+    "placeholder": "Search characters (e.g., Luke, Vader)...",
+    "searchButton": "Search"
+  },
+  "CharacterCard": {
+    "birthYear": "Birth Year",
+    "gender": "Gender",
+    "height": "Height",
+    "mass": "Mass",
+    "select": "Select {name}"
+  },
+  "CharacterDetail": {
+    "title": "Character Details",
+    "physicalChars": "Physical Characteristics",
+    "biographicalData": "Biographical Data",
+    "height": "Height",
+    "mass": "Mass",
+    "hairColor": "Hair Color",
+    "skinColor": "Skin Color",
+    "eyeColor": "Eye Color",
+    "birthYear": "Birth Year",
+    "gender": "Gender",
+    "films": "Films",
+    "vehicles": "Vehicles",
+    "starships": "Starships",
+    "close": "Close details"
+  },
+  "Pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {current} of {total}"
+  },
+  "Flyout": {
+    "itemsSelected": "{count} {count, plural, =1 {item} other {items}} selected",
+    "unselectAll": "Unselect all",
+    "download": "Download"
+  },
+  "About": {
+    "pageTitle": "About the Author",
+    "authorRole": "Student Developer",
+    "passion": "Passionate about React and modern web development.",
+    "courseInfo": "Building this project as part of the RS School React Course.",
+    "visitCourse": "Visit RS School React Course"
+  },
+  "NotFound": {
+    "code": "404",
+    "title": "Page Not Found",
+    "message": "The page you are looking for doesn't exist or has been moved.",
+    "returnHome": "Return to Home"
+  },
+  "Error": {
+    "simulatedCrash": "Simulated application crash!",
+    "throwError": "Throw Error",
+    "apiError": "Failed to fetch data from SWAPI"
+  }
+}

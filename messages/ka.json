@@ -1,0 +1,65 @@
+{
+  "Nav": {
+    "title": "ვარსკვლავური ომების მკვლევარი",
+    "home": "მთავარი",
+    "about": "შესახებ",
+    "refresh": "🔄 განახლება",
+    "backToSearch": "← ძებნაზე დაბრუნება"
+  },
+  "Header": {
+    "title": "ვარსკვლავური ომების მკვლევარი",
+    "placeholder": "პერსონაჟის ძებნა (მაგ. ლუკი, ვაიდერი)...",
+    "searchButton": "ძებნა"
+  },
+  "CharacterCard": {
+    "birthYear": "დაბადების წელი",
+    "gender": "სქესი",
+    "height": "სიმაღლე",
+    "mass": "წონა",
+    "select": "აირჩიეთ {name}"
+  },
+  "CharacterDetail": {
+    "title": "პერსონაჟის დეტალები",
+    "physicalChars": "ფიზიკური მახასიათებლები",
+    "biographicalData": "ბიოგრაფიული მონაცემები",
+    "height": "სიმაღლე",
+    "mass": "წონა",
+    "hairColor": "თმის ფერი",
+    "skinColor": "კანის ფერი",
+    "eyeColor": "თვალის ფერი",
+    "birthYear": "დაბადების წელი",
+    "gender": "სქესი",
+    "films": "ფილმები",
+    "vehicles": "ტრანსპორტი",
+    "starships": "ხომალდები",
+    "close": "დეტალების დახურვა"
+  },
+  "Pagination": {
+    "previous": "წინა",
+    "next": "შემდეგი",
+    "page": "გვერდი {current} / {total}"
+  },
+  "Flyout": {
+    "itemsSelected": "არჩეულია {count} ელემენტი",
+    "unselectAll": "ყველას გაუქმება",
+    "download": "ჩამოტვირთვა"
+  },
+  "About": {
+    "pageTitle": "ავტორის შესახებ",
+    "authorRole": "სტუდენტი დეველოპერი",
+    "passion": "ორიენტირებული React-სა და თანამედროვე ვებ ტექნოლოგიებზე.",
+    "courseInfo": "პროექტი შექმნილია RS School React კურსის ფარგლებში.",
+    "visitCourse": "ეწვიეთ RS School React კურსს"
+  },
+  "NotFound": {
+    "code": "404",
+    "title": "გვერდი ვერ მოიძებნა",
+    "message": "გვერდი, რომელსაც ეძებთ, არ არსებობს ან გადატანილია.",
+    "returnHome": "მთავარზე დაბრუნება"
+  },
+  "Error": {
+    "simulatedCrash": "სიმულირებული აპლიკაციის შეცდომა!",
+    "throwError": "შეცდომის გამოწვევა",
+    "apiError": "მონაცემების წამოღება SWAPI-დან ვერ მოხერხდა"
+  }
+}
