@@ -1,72 +1,68 @@
-import React from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useCharacterDetail } from '../hooks/useCharacterDetail';
-import Loader from './Loader';
-import ErrorMessage from './ErrorMessage';
+import { fetchCharacterById } from '@/api/swapi';
+import { getTranslations } from 'next-intl/server';
+import CloseDetailButton from './CloseDetailButton';
 
-const CharacterDetail: React.FC = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const detailId = searchParams.get('details');
-  
-  const { character, isLoading, error } = useCharacterDetail(detailId);
+interface CharacterDetailProps {
+  id: string;
+}
 
-  const handleClose = () => {
-    const newParams = new URLSearchParams(searchParams);
-    newParams.delete('details');
-    setSearchParams(newParams);
-  };
+export default async function CharacterDetail({ id }: CharacterDetailProps) {
+  const t = await getTranslations('CharacterDetail');
+  let character = null;
+  let error = null;
 
-  if (!detailId) return null;
+  try {
+    character = await fetchCharacterById(id);
+  } catch (err) {
+    error = err instanceof Error ? err.message : 'Error fetching character';
+  }
 
   return (
     <div className="character-detail-panel">
       <div className="detail-header">
-        <h2>Character Details</h2>
-        <button className="close-btn" onClick={handleClose} aria-label="Close details">&times;</button>
+        <h2>{t('title')}</h2>
+        <CloseDetailButton />
       </div>
 
-      {isLoading && <Loader />}
-      {!isLoading && error && <ErrorMessage message={error} />}
-      
-      {!isLoading && character && (
+      {error && <div className="error-message">{error}</div>}
+
+      {character && (
         <div className="detail-content">
           <h3 className="detail-title">{character.name}</h3>
-          
+
           <div className="detail-grid">
             <div className="detail-group">
-              <h4>Physical Characteristics</h4>
-              <p><span>Height:</span> {character.height} cm</p>
-              <p><span>Mass:</span> {character.mass} kg</p>
-              <p><span>Hair Color:</span> {character.hair_color}</p>
-              <p><span>Skin Color:</span> {character.skin_color}</p>
-              <p><span>Eye Color:</span> {character.eye_color}</p>
+              <h4>{t('physicalChars')}</h4>
+              <p><span>{t('height')}:</span> {character.height} cm</p>
+              <p><span>{t('mass')}:</span> {character.mass} kg</p>
+              <p><span>{t('hairColor')}:</span> {character.hair_color}</p>
+              <p><span>{t('skinColor')}:</span> {character.skin_color}</p>
+              <p><span>{t('eyeColor')}:</span> {character.eye_color}</p>
             </div>
-            
+
             <div className="detail-group">
-              <h4>Biographical Data</h4>
-              <p><span>Birth Year:</span> {character.birth_year}</p>
-              <p><span>Gender:</span> {character.gender}</p>
+              <h4>{t('biographicalData')}</h4>
+              <p><span>{t('birthYear')}:</span> {character.birth_year}</p>
+              <p><span>{t('gender')}:</span> {character.gender}</p>
             </div>
           </div>
-          
+
           <div className="detail-stats">
             <div className="stat-badge">
               <span className="stat-num">{character.films.length}</span>
-              <span className="stat-label">Films</span>
+              <span className="stat-label">{t('films')}</span>
             </div>
             <div className="stat-badge">
               <span className="stat-num">{character.vehicles.length}</span>
-              <span className="stat-label">Vehicles</span>
+              <span className="stat-label">{t('vehicles')}</span>
             </div>
             <div className="stat-badge">
               <span className="stat-num">{character.starships.length}</span>
-              <span className="stat-label">Starships</span>
+              <span className="stat-label">{t('starships')}</span>
             </div>
           </div>
         </div>
       )}
     </div>
   );
-};
-
-export default CharacterDetail;
+}

@@ -1,42 +1,37 @@
+'use client';
+
 import { useState, useEffect } from 'react';
-import type { FormEvent, ChangeEvent } from 'react';
+import { handleSearchSubmit } from '@/actions/search';
+import { useTranslations } from 'next-intl';
 
 interface HeaderProps {
-  initialSearchTerm: string;
-  onSearch: (searchTerm: string) => void;
+  initialSearchTerm?: string;
 }
 
-const Header: React.FC<HeaderProps> = ({ initialSearchTerm, onSearch }) => {
+export default function Header({ initialSearchTerm = '' }: HeaderProps) {
   const [searchTerm, setSearchTerm] = useState(initialSearchTerm);
+  const t = useTranslations('Header');
 
   useEffect(() => {
     setSearchTerm(initialSearchTerm);
   }, [initialSearchTerm]);
 
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value);
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    onSearch(searchTerm);
-  };
-
   return (
     <header className="header-section">
-      <h1 className="header-title">Star Wars Explorer</h1>
-      <form className="search-form" onSubmit={handleSubmit}>
+      <h1 className="header-title">{t('title')}</h1>
+      <form action={handleSearchSubmit} className="search-form">
         <input
           type="text"
+          name="query"
           className="search-input"
-          placeholder="Search characters (e.g., Luke, Vader)..."
+          placeholder={t('placeholder')}
           value={searchTerm}
-          onChange={handleInputChange}
+          onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <button type="submit" className="btn">Search</button>
+        <button type="submit" className="btn">
+          {t('searchButton')}
+        </button>
       </form>
     </header>
   );
-};
-
-export default Header;
+}
