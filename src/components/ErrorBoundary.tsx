@@ -1,3 +1,5 @@
+'use client';
+
 import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 
@@ -24,7 +26,6 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
-    // Requirements state: "the error should be logged to the console"
     console.error("Uncaught error caught by ErrorBoundary:", error, errorInfo);
   }
 
