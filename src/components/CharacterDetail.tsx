@@ -1,6 +1,7 @@
 import { fetchCharacterById } from '@/api/swapi';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, getLocale } from 'next-intl/server';
 import CloseDetailButton from './CloseDetailButton';
+import ExplainButton from './ExplainButton';
 
 interface CharacterDetailProps {
   id: string;
@@ -8,6 +9,7 @@ interface CharacterDetailProps {
 
 export default async function CharacterDetail({ id }: CharacterDetailProps) {
   const t = await getTranslations('CharacterDetail');
+  const locale = await getLocale();
   let character = null;
   let error = null;
 
@@ -61,6 +63,8 @@ export default async function CharacterDetail({ id }: CharacterDetailProps) {
               <span className="stat-label">{t('starships')}</span>
             </div>
           </div>
+
+          <ExplainButton characterId={id} locale={locale} />
         </div>
       )}
     </div>

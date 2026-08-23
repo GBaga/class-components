@@ -61,5 +61,18 @@
     "simulatedCrash": "Simulated application crash!",
     "throwError": "Throw Error",
     "apiError": "Failed to fetch data from SWAPI"
+  },
+  "AI": {
+    "explainButton": "✨ Explain this item with AI",
+    "loading": "Generating explanation...",
+    "regenerate": "🔄 Regenerate explanation",
+    "retry": "Try again",
+    "disclaimer": "This explanation is AI-generated and may contain inaccuracies.",
+    "errorMissingConfig": "AI service is not configured. Please contact the administrator.",
+    "errorAuth": "AI service authentication failed. Please try again later.",
+    "errorRateLimit": "Too many requests. Please wait a moment and try again.",
+    "errorBlocked": "The AI could not generate an explanation for this item.",
+    "errorEmpty": "The AI returned an empty response. Please try again.",
+    "errorServer": "Something went wrong. Please try again later."
   }
 }
