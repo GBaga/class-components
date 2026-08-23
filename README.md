@@ -1,32 +1,54 @@
-# React + TypeScript + Vite
+# Next.js Star Wars Explorer with AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern web application built with Next.js (App Router), TypeScript, and the Gemini AI API. This project demonstrates Server-Side Rendering (SSR), Static Site Generation (SSG), Internationalization (i18n), and secure integration with Large Language Models.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Master-Detail View:** Browse Star Wars characters fetched from the SWAPI API.
+- **Server-Side Rendering (SSR) & SSG:** Optimized performance using Next.js 15 Server Components.
+- **Internationalization (i18n):** Full support for English and Georgian languages via `next-intl`.
+- **AI Explanations:** Securely generate AI explanations for any character using the `gemini-3.6-flash` model.
+- **Security First:** AI prompts are executed strictly via Server Actions to protect API keys and mitigate prompt injection.
+- **Testing:** Comprehensive test coverage using Vitest and React Testing Library.
 
-## React Compiler
+## Prerequisites
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 18+
+- A Google Gemini API Key (available free from [Google AI Studio](https://aistudio.google.com/))
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+2. **Configure Environment Variables:**
+   Copy the example environment file and add your actual Gemini API key.
+   ```bash
+   cp .env.example .env.local
+   ```
+   Open `.env.local` and set your key:
+   ```env
+   GEMINI_API_KEY=your_actual_api_key_here
+   GEMINI_MODEL=gemini-3.6-flash
+   ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+3. **Run the Development Server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Available Scripts
+
+- `npm run dev` - Starts the Next.js development server
+- `npm run build` - Builds the application for production
+- `npm run start` - Starts the production server
+- `npm run lint` - Runs oxlint to check for code issues
+- `npm run test` - Runs the Vitest test suite
+- `npm run test:coverage` - Runs tests with coverage reporting
+
+## AI Feature Documentation
+
+For details on how the AI features were planned, implemented, and secured using GitHub Copilot, please see the [Copilot Workflow Plan](docs/ai-feature-plan.md).
